@@ -1,3 +1,9 @@
+# WHAT IS THIS!?
+
+Portfolio website, slightly heavy on style, interaction, and media. 
+
+
+broilerplate below:
 # Astro Starter Kit: Minimal
 
 ```sh
