@@ -1,0 +1,94 @@
+---
+import { cities } from '../lib/cities';
+import { landPath } from '../lib/land';
+
+const project = (lat: number, lon: number) => ({ x: (lon + 180) * 2, y: (90 - lat) * 2 });
+const meridians = Array.from({ length: 11 }, (_, i) => (i + 1) * 60);
+const parallels = [60, 30, 0, -30, -60].map((lat) => (90 - lat) * 2);
+const points = cities.map((city) => ({ ...city, ...project(city.lat, city.lon) }));
+const names = cities.map((c) => c.name).join(', ');
+---
+
+<svg
+	viewBox="0 30 720 270"
+	class="w-full"
+	role="img"
+	aria-label={`Map of places lived: ${names}`}
+>
+	<g class="graticule" aria-hidden="true">
+		{meridians.map((x) => <line x1={x} y1="30" x2={x} y2="300" />)}
+		{parallels.map((y) => <line x1="0" y1={y} x2="720" y2={y} />)}
+	</g>
+	<path class="land" d={landPath} aria-hidden="true" />
+	{
+		points.map((p) => (
+			<g>
+				{p.current && <circle class="pulse" cx={p.x} cy={p.y} r="5" />}
+				<circle class="dot" cx={p.x} cy={p.y} r="4" />
+				<text
+					x={p.labelSide === 'right' ? p.x + 10 : p.x - 10}
+					y={p.y + 4}
+					text-anchor={p.labelSide === 'right' ? 'start' : 'end'}
+				>
+					{p.name}
+				</text>
+			</g>
+		))
+	}
+</svg>
+
+<style>
+	.graticule line {
+		stroke: var(--line);
+		stroke-width: 1;
+		stroke-dasharray: 2 4;
+	}
+
+	.land {
+		fill: var(--surface-2);
+		stroke: var(--line);
+		stroke-width: 0.6;
+		stroke-linejoin: round;
+	}
+
+	.dot {
+		fill: var(--accent);
+	}
+
+	.pulse {
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 1.5;
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: map-pulse 2.8s ease-out infinite;
+	}
+
+	text {
+		fill: var(--ink);
+		font-size: 15px;
+		font-weight: 500;
+		font-family: var(--font-body);
+		paint-order: stroke;
+		stroke: var(--surface);
+		stroke-width: 3px;
+	}
+
+	@keyframes map-pulse {
+		from {
+			transform: scale(1);
+			opacity: 0.8;
+		}
+		to {
+			transform: scale(3.2);
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pulse {
+			animation: none;
+			opacity: 0.4;
+		}
+	}
+</style>

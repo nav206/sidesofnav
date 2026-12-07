@@ -91,9 +91,11 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
 					href={contacts.buyMeACoffee}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="font-display text-sm font-medium tracking-wide text-[#5c2e0a] transition-colors hover:text-[#3d1c04]"
+					class="inline-flex items-center gap-1 font-display text-sm font-medium tracking-wide text-[#5c2e0a] underline decoration-[#5c2e0a] underline-offset-4 transition-colors hover:text-[#3d1c04] hover:decoration-[#3d1c04]"
 				>
+					<span aria-hidden="true">🍫</span>
 					buy me a <s class="decoration-[#5c2e0a]">Coffee</s> HotChocolate
+					<span aria-hidden="true" class="translate-y-px text-xs no-underline">↗</span>
 				</a>
 			</div>
 		</footer>

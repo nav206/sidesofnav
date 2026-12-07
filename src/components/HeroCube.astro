@@ -1,0 +1,141 @@
+---
+import { FACES } from '../lib/faces';
+---
+
+<div class="hero-cube" role="group" aria-label="The four sides">
+	<div class="hero-cube__tilt">
+		<div class="hero-cube__spin">
+			{
+				FACES.map((face, i) => {
+					const Tag = face.id === 'core' ? 'div' : 'a';
+					return (
+						<Tag
+							href={face.id === 'core' ? undefined : face.path}
+							class="hero-cube__face"
+							style={`--i:${i}`}
+						>
+							<span class="hero-cube__kicker">{face.title}</span>
+							<span class="hero-cube__trait font-display">{face.trait}</span>
+							<span class="hero-cube__glimpse">{face.glimpse}</span>
+						</Tag>
+					);
+				})
+			}
+			<div class="hero-cube__face hero-cube__face--top">
+				<span class="hero-cube__kicker">Overview</span>
+				<span class="hero-cube__trait font-display">Highlights</span>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.hero-cube {
+		--s: 11.5rem;
+		position: relative;
+		width: var(--s);
+		height: var(--s);
+		margin: 2rem auto 3rem;
+		perspective: 900px;
+	}
+
+	.hero-cube::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		bottom: -2.25rem;
+		width: 80%;
+		height: 1.1rem;
+		translate: -50% 0;
+		border-radius: 50%;
+		background: radial-gradient(closest-side, rgba(20, 32, 40, 0.22), transparent);
+	}
+
+	.hero-cube__tilt {
+		width: 100%;
+		height: 100%;
+		transform-style: preserve-3d;
+		transform: translateZ(calc(var(--s) / -2)) rotateX(-30deg);
+	}
+
+	.hero-cube__spin {
+		width: 100%;
+		height: 100%;
+		transform-style: preserve-3d;
+		animation: hero-cube-spin 28s linear infinite;
+	}
+
+	.hero-cube:hover .hero-cube__spin,
+	.hero-cube:focus-within .hero-cube__spin {
+		animation-play-state: paused;
+	}
+
+	.hero-cube__face {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 1rem;
+		border: 1px solid var(--line);
+		background: color-mix(in srgb, var(--surface) 94%, transparent);
+		color: var(--ink);
+		text-decoration: none;
+		backface-visibility: hidden;
+		transform: rotateY(calc(var(--i) * 90deg)) translateZ(calc(var(--s) / 2));
+		transition: border-color 150ms ease;
+	}
+
+	.hero-cube__face--top {
+		justify-content: center;
+		gap: 0.35rem;
+		background: var(--surface-2);
+		transform: rotateX(90deg) translateZ(calc(var(--s) / 2));
+	}
+
+	.hero-cube__face--top .hero-cube__trait {
+		font-size: 1.5rem;
+	}
+
+	a.hero-cube__face:hover,
+	a.hero-cube__face:focus-visible {
+		border-color: var(--accent);
+	}
+
+	.hero-cube__kicker {
+		font-size: 0.65rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.hero-cube__trait {
+		font-size: 1.75rem;
+		line-height: 1.1;
+		letter-spacing: -0.01em;
+	}
+
+	.hero-cube__glimpse {
+		font-size: 0.8rem;
+		color: var(--accent);
+	}
+
+	@keyframes hero-cube-spin {
+		to {
+			transform: rotateY(-360deg);
+		}
+	}
+
+	@media (max-width: 639px) {
+		.hero-cube {
+			--s: 9.5rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-cube__spin {
+			animation: none;
+			transform: rotateY(-28deg);
+		}
+	}
+</style>

@@ -7,17 +7,31 @@ export interface Face {
 	navLabel: string;
 	/** Page H1 / face title. */
 	title: string;
+	/** One-word trait shown on the hero cube. */
+	trait: string;
+	/** Short line under the trait on the hero cube. */
+	glimpse: string;
 	/** Cube rotateY when this face faces the camera. */
 	rotateY: number;
 }
 
 export const FACES: readonly Face[] = [
-	{ id: 'core', path: '/', navLabel: 'Home', title: 'The Core', rotateY: 0 },
+	{
+		id: 'core',
+		path: '/',
+		navLabel: 'Home',
+		title: 'The Core',
+		trait: 'Nav',
+		glimpse: 'the person',
+		rotateY: 0,
+	},
 	{
 		id: 'projects',
 		path: '/projects',
 		navLabel: 'Projects',
 		title: 'The Analyst & Builder',
+		trait: 'Analyst',
+		glimpse: 'data & builds',
 		rotateY: -90,
 	},
 	{
@@ -25,6 +39,8 @@ export const FACES: readonly Face[] = [
 		path: '/creative',
 		navLabel: 'Creative',
 		title: 'The Observer & Writer',
+		trait: 'Observer',
+		glimpse: 'photos & words',
 		rotateY: -180,
 	},
 	{
@@ -32,6 +48,8 @@ export const FACES: readonly Face[] = [
 		path: '/community',
 		navLabel: 'Community',
 		title: 'The Human & Community',
+		trait: 'Human',
+		glimpse: 'causes & people',
 		rotateY: 90,
 	},
 ] as const;

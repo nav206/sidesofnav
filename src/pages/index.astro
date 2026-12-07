@@ -1,64 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { cities } from '../lib/cities';
-import { FACES } from '../lib/faces';
+import HeroCube from '../components/HeroCube.astro';
+import LivedMap from '../components/LivedMap.astro';
 import { primaryContactLinks, site } from '../lib/site';
-
-const faceLinks = FACES.filter((f) => f.id !== 'core');
 ---
 
 <BaseLayout title={`${site.name} — The Core`} faceTitle={site.name}>
-	<div class="mt-4 space-y-12">
-		<section class="space-y-4">
-			<p class="text-sm uppercase tracking-[0.14em] text-[var(--muted)]">The Core</p>
-			<p class="max-w-xl text-lg text-[var(--ink-soft)]">{site.tagline}</p>
-			<p class="max-w-xl text-[var(--ink-soft)]">
-				{site.shortName}. Minerva B.S. Computational Sciences & Social Sciences. Based in San
-				Francisco — built across six cities.
-			</p>
+	<div class="mt-4 space-y-14">
+		<section class="grid items-center gap-8 md:grid-cols-[1.15fr_1fr]">
+			<div class="space-y-4">
+				<p class="font-display text-2xl leading-snug text-[var(--ink)] sm:text-3xl">
+					Analyst. Observer. Writer. Human.
+				</p>
+				<p class="text-lg text-[var(--ink-soft)]">{site.tagline}</p>
+				<p class="max-w-md text-sm text-[var(--muted)]">
+					{site.shortName} · Minerva B.S., Computational &amp; Social Sciences · San Francisco
+				</p>
+			</div>
+			<HeroCube />
 		</section>
 
-		<section class="space-y-4" aria-label="Cities lived">
+		<section class="space-y-4" aria-label="Places lived">
 			<h2 class="text-sm font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
-				Six cities
+				Places I've lived
 			</h2>
-			<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
-				{
-					cities.map((city) => (
-						<li class="city-placeholder flex flex-col items-center gap-2 py-3 text-center">
-							<span
-								class="city-placeholder__mark"
-								data-city={city.id}
-								aria-hidden="true"
-							/>
-							<span class="text-sm font-medium text-[var(--ink)]">{city.name}</span>
-							<span class="text-xs uppercase tracking-wider text-[var(--muted)]">
-								{city.country}
-							</span>
-						</li>
-					))
-				}
-			</ul>
-		</section>
-
-		<section class="space-y-3">
-			<h2 class="text-sm font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
-				Explore the cube
-			</h2>
-			<ul class="flex flex-wrap gap-x-6 gap-y-2">
-				{
-					faceLinks.map((face) => (
-						<li>
-							<a
-								href={face.path}
-								class="text-[var(--accent)] underline-offset-4 hover:underline"
-							>
-								{face.title}
-							</a>
-						</li>
-					))
-				}
-			</ul>
+			<LivedMap />
 		</section>
 
 		<section class="space-y-3 border-t border-[var(--line)] pt-8">
@@ -82,52 +48,3 @@ const faceLinks = FACES.filter((f) => f.id !== 'core');
 		</section>
 	</div>
 </BaseLayout>
-
-<style>
-	.city-placeholder__mark {
-		display: block;
-		width: 2.5rem;
-		height: 2.5rem;
-		border: 1px dashed var(--line);
-		border-radius: 9999px;
-		background:
-			radial-gradient(circle at 35% 30%, var(--surface), transparent 55%),
-			var(--surface-2);
-		animation: city-pulse 4.5s ease-in-out infinite;
-	}
-
-	.city-placeholder:nth-child(2) .city-placeholder__mark {
-		animation-delay: 0.35s;
-	}
-	.city-placeholder:nth-child(3) .city-placeholder__mark {
-		animation-delay: 0.7s;
-	}
-	.city-placeholder:nth-child(4) .city-placeholder__mark {
-		animation-delay: 1.05s;
-	}
-	.city-placeholder:nth-child(5) .city-placeholder__mark {
-		animation-delay: 1.4s;
-	}
-	.city-placeholder:nth-child(6) .city-placeholder__mark {
-		animation-delay: 1.75s;
-	}
-
-	@keyframes city-pulse {
-		0%,
-		100% {
-			transform: scale(1);
-			opacity: 0.75;
-		}
-		50% {
-			transform: scale(1.06);
-			opacity: 1;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.city-placeholder__mark {
-			animation: none;
-			opacity: 1;
-		}
-	}
-</style>

@@ -1,13 +1,46 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { photos } from '../../lib/photos';
 import { natureLinks, site } from '../../lib/site';
 ---
 
 <BaseLayout title={`${site.name} — Creative`} faceTitle="The Observer & Writer">
 	<div class="mt-4 space-y-10">
 		<p class="max-w-2xl text-[var(--ink-soft)]">
-			Writing and field notes. Photography shortlist comes later.
+			Looking closely, then writing it down.
 		</p>
+
+		{
+			photos.length > 0 && (
+				<section class="space-y-4">
+					<h2 class="text-sm font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+						Photography
+					</h2>
+					<ul class="columns-2 gap-3 md:columns-3">
+						{photos.map((photo) => (
+							<li class="mb-3 break-inside-avoid">
+								<figure class="space-y-1.5">
+									<img
+										src={photo.src}
+										alt={photo.alt}
+										width={photo.width}
+										height={photo.height}
+										loading="lazy"
+										decoding="async"
+										class="h-auto w-full border border-[var(--line)]"
+									/>
+									{photo.place && (
+										<figcaption class="text-xs uppercase tracking-wider text-[var(--muted)]">
+											{photo.place}
+										</figcaption>
+									)}
+								</figure>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
 
 		<section class="space-y-3">
 			<h2 class="text-sm font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
