@@ -5,7 +5,7 @@ export const site = {
 	shortName: 'Navneet Singh',
 	/** Cloudflare Pages preview until a custom domain is purchased. */
 	url: 'https://sidesofnav.pages.dev',
-	tagline: 'Four sides of one builder.',
+	tagline: 'One person, four sides.',
 } as const;
 
 export const contacts = {

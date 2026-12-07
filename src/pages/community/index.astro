@@ -1,13 +1,54 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { fundraisers } from '../../lib/fundraisers';
 import { site } from '../../lib/site';
+
+const steps = [
+	['Cause', 'cause'],
+	['What I did', 'action'],
+	['Proof', 'proof'],
+] as const;
 ---
 
 <BaseLayout title={`${site.name} — Community`} faceTitle="The Human & Community">
-	<div class="mt-4 space-y-6">
+	<div class="mt-4 space-y-8">
 		<p class="max-w-2xl text-[var(--ink-soft)]">
-			Three fundraisers — cause, what happened, proof. Stories land next.
+			Fundraisers I've run: why, what I did, and what came of it.
 		</p>
-		<p class="text-sm text-[var(--muted)]">Placeholder until campaign details are locked.</p>
+
+		{
+			fundraisers.length > 0 && (
+				<ul class="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+					{fundraisers.map((item) => (
+						<li class="space-y-4 py-6">
+							<h2 class="font-display text-xl tracking-tight text-[var(--ink)]">
+								{item.href ? (
+									<a
+										href={item.href}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="transition-colors hover:text-[var(--accent)]"
+									>
+										{item.title}
+									</a>
+								) : (
+									item.title
+								)}
+							</h2>
+							<dl class="grid gap-4 sm:grid-cols-3">
+								{steps.map(([label, key]) => (
+									<div class="space-y-1">
+										<dt class="text-xs font-medium uppercase tracking-[0.14em] text-[var(--muted)]">
+											{label}
+										</dt>
+										<dd class="text-[var(--ink-soft)]">{item[key]}</dd>
+									</div>
+								))}
+							</dl>
+						</li>
+					))}
+				</ul>
+			)
+		}
 	</div>
 </BaseLayout>
