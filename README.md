@@ -2,6 +2,7 @@
 
 Portfolio website, slightly heavy on style, interaction, and media. 
 
+6-face die style! 
 
 broilerplate below:
 # Astro Starter Kit: Minimal
