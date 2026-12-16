@@ -1,6 +1,6 @@
 # WHAT IS THIS!?
 
-Portfolio website, slightly heavy on style, interaction, and media. 
+Portfolio website, slightly heavy on style, interaction, and media.  (will make changes to this)
 
 6-face die style! 
 
@@ -9,6 +9,12 @@ Portfolio website, slightly heavy on style, interaction, and media.
 *projects
 *creative
 *community
+
+
+Add: values, testimonials, and (seamlessly) community/village on core. 
+
+Overview: would be like the summary I guess. + resume, we will include resume!!
+
 
 *find me and connect
 
