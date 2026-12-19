@@ -1,5 +1,7 @@
 # WHAT IS THIS!?
 
+what are different sides to you?
+
 Portfolio website, slightly heavy on style, interaction, and media.  (will make changes to this)
 
 6-face die style! 
