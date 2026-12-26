@@ -1,5 +1,7 @@
 # WHAT IS THIS!?
 
+getting back to work. 
+
 what are different sides to you?
 
 Portfolio website, slightly heavy on style, interaction, and media.  (will make changes to this)
