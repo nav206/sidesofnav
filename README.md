@@ -1,6 +1,6 @@
 # WHAT IS THIS!?
 
-getting back to work. 
+Lets add photos (at least 3) and analytics. 
 
 what are different sides to you?
 
