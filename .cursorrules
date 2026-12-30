@@ -6,3 +6,7 @@
   - Do NOT introduce extra dependencies without explicit approval.
   - Keep Tailwind classes readable; do not duplicate utility styles.
   - When editing files, modify only the relevant lines rather than rewriting the entire file unnecessarily.
+  - Use a unique, yet legible typeface, not some generic ones.
+  - Keep the design principles, text, stack, and code accessible with industry-level best practices.
+  - Make the READMEs accessible for human, describing the project, not the broilerplate documentation.
+  - Always ensure the commit author is nav206, and remove coauthorship snippet in commit messages. 
